@@ -25,7 +25,7 @@ public:
     size_t getEmbeddingSize() const;
     void setEmbeddingSize(size_t embeddingSize);
 
-    std::vector<std::string> tokenizer(std::string text);
+    std::vector<std::string> tokenizer(const std::string text)const;
     void generateTokenEmbedding(const std::vector<std::string> &, GPU &, size_t, size_t) const;
 
 private:

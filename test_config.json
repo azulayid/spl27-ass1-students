@@ -1,0 +1,63 @@
+{
+  "block_size": 4,
+  "gpus": [
+    { "memory_bytes": 16 },
+    { "memory_bytes": 16 }
+  ],
+  "models": [
+    {
+      "id": "llama",
+      "embedding_size": 2
+    },
+    {
+      "id": "bert",
+      "embedding_size": 1
+    }
+  ],
+  "scheduling_policy": "longestPrefix",
+  "requests": [
+    {
+      "id": 1,
+      "type": "generative",
+      "model": "llama",
+      "cycle": 0,
+      "prompt": "alpha beta gamma delta",
+      "scripted_output": "one two three four",
+      "max_output_tokens": 4
+    },
+    {
+      "id": 2,
+      "type": "text_embedder",
+      "model": "llama",
+      "cycle": 0,
+      "prompt": "alpha beta"
+    },
+    {
+      "id": 3,
+      "type": "generative",
+      "model": "llama",
+      "cycle": 1,
+      "prompt": "alpha beta gamma delta extra",
+      "scripted_output": "five six",
+      "max_output_tokens": 2
+    },
+    {
+      "id": 4,
+      "type": "generative",
+      "model": "bert",
+      "cycle": 1,
+      "prompt": "very long prompt that requires way too many blocks for any single gpu to handle ever",
+      "scripted_output": "overflow overflow overflow overflow overflow overflow overflow overflow",
+      "max_output_tokens": 100
+    },
+    {
+      "id": 5,
+      "type": "generative",
+      "model": "llama",
+      "cycle": 2,
+      "prompt": "alpha beta gamma delta",
+      "scripted_output": "seven eight",
+      "max_output_tokens": 2
+    }
+  ]
+}

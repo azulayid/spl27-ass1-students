@@ -6,29 +6,33 @@
 class Request;
 class GPU;
 
-class SchedulingPolicy {
+class SchedulingPolicy
+{
 public:
     virtual ~SchedulingPolicy() = default;
-    virtual std::vector<int> choose(const std::vector<const Request*>& eligible, const std::vector<GPU>& gpus) const = 0;
-    virtual SchedulingPolicy* clone() const = 0;
+    virtual std::vector<int> choose(const std::vector<const Request *> &eligible, const std::vector<GPU> &gpus) const = 0;
+    virtual SchedulingPolicy *clone() const = 0;
 };
 
-class ArrivalOrderPolicy : public SchedulingPolicy {
+class ArrivalOrderPolicy : public SchedulingPolicy
+{
 public:
-    std::vector<int> choose(const std::vector<const Request*>& eligible, const std::vector<GPU>& gpus) const override;
-    SchedulingPolicy* clone() const override;
+    std::vector<int> choose(const std::vector<const Request *> &eligible, const std::vector<GPU> &gpus) const override;
+    SchedulingPolicy *clone() const override;
 };
 
-class ShortestJobPolicy : public SchedulingPolicy {
+class ShortestJobPolicy : public SchedulingPolicy
+{
 public:
-    std::vector<int> choose(const std::vector<const Request*>& eligible, const std::vector<GPU>& gpus) const override;
-    SchedulingPolicy* clone() const override;
+    std::vector<int> choose(const std::vector<const Request *> &eligible, const std::vector<GPU> &gpus) const override;
+    SchedulingPolicy *clone() const override;
 };
 
-class LongestPrefixPolicy : public SchedulingPolicy {
+class LongestPrefixPolicy : public SchedulingPolicy
+{
 public:
-    std::vector<int> choose(const std::vector<const Request*>& eligible, const std::vector<GPU>& gpus) const override;
-    SchedulingPolicy* clone() const override;
+    std::vector<int> choose(const std::vector<const Request *> &eligible, const std::vector<GPU> &gpus) const override;
+    SchedulingPolicy *clone() const override;
 };
 
 #endif

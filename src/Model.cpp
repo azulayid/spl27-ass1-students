@@ -1,6 +1,6 @@
 #include <cstdint>
 #include "Model.h"
-#include "GPU.h";
+#include "GPU.h"
 
 std::uint64_t Model::mixByte(std::uint64_t state, unsigned char byte) const
 {
@@ -23,7 +23,7 @@ std::uint64_t Model::mixString(std::uint64_t state, const std::string &text) con
     return state;
 }
 
-std::vector<std::string> Model::tokenizer(std::string text)
+std::vector<std::string> Model::tokenizer(const std::string text) const
 {
     std::string tempText;
     std::vector<std::string> wordsVector;

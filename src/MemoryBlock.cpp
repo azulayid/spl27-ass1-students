@@ -1,15 +1,12 @@
 #include "MemoryBlock.h"
 
-MemoryBlock::MemoryBlock(size_t size) : size(size), refCount(0)
+MemoryBlock::MemoryBlock(size_t size) : size(size), refCount(0), data(nullptr)
 {
     if (size > 0)
     {
         data = new int[size]();
     }
-    else
-    {
-        data = nullptr;
-    }
+    
 }
 
 MemoryBlock::~MemoryBlock()

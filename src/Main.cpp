@@ -3,8 +3,10 @@
 
 using namespace std;
 
-int main(int argc, char** argv){
-    if(argc < 2){
+int main(int argc, char **argv)
+{
+    if (argc < 2)
+    {
         cerr << "usage: " << argv[0] << " <config.json>" << endl;
         return 1;
     }
